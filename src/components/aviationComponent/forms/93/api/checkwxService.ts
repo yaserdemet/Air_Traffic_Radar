@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const CHECKWX_API_KEY = "c809b140b4de4c89b7a7795ccc2b5e92";
+const CHECKWX_API_KEY = import.meta.env.VITE_CHECKWX_API_KEY;
 const CHECKWX_BASE_URL = "https://api.checkwx.com";
 
 const checkwxApi = axios.create({

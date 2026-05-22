@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const TOKEN_URL = "https://auth.opensky-network.org/auth/realms/opensky-network/protocol/openid-connect/token";
+const AUTH_BASE = "/auth-proxy";
+const TOKEN_URL = `${AUTH_BASE}/auth/realms/opensky-network/protocol/openid-connect/token`;
 
 let accessToken: any = null;
 let tokenExpiry: any = null;
@@ -28,7 +29,7 @@ const getToken = async () => {
 };
 
 const api = axios.create({
-  baseURL: "https://opensky-network.org/api",
+  baseURL: "/api-proxy",
   timeout: 15000,
 });
 

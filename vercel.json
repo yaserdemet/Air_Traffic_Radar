@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api-proxy/(.*)",
+      "destination": "https://opensky-network.org/api/$1"
+    },
+    {
+      "source": "/auth-proxy/(.*)",
+      "destination": "https://auth.opensky-network.org/$1"
+    }
+  ]
+}

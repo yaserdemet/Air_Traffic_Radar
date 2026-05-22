@@ -25,7 +25,7 @@ export const skyApi = {
    * Fetches state vectors for a specific aircraft by its ICAO 24-bit address.
    */
   getStateByIcao: async (icao24: string): Promise<any[][] | null> => {
-    const res = await api.get("/states/all", { params: { icao24 } });
+    const res = await api.get("states/all", { params: { icao24 } });
     return res.data.states;
   },
 
@@ -33,7 +33,7 @@ export const skyApi = {
    * Fetches all active state vectors.
    */
   getOwnState: async (): Promise<any[][] | null> => {
-    const res = await api.get("/states/all");
+    const res = await api.get("states/all");
     return res.data.states;
   },
 
@@ -41,7 +41,7 @@ export const skyApi = {
    * Fetches the trajectory for a specific aircraft.
    */
   getLiveTrack: async (icao24: string): Promise<any> => {
-    const res = await api.get("/tracks/all", {
+    const res = await api.get("tracks/all", {
       params: {
         icao24,
         time: 0,
@@ -58,7 +58,7 @@ export const getAirportByCode = async (
   code: string,
 ) => {
   try {
-    const res = await airportApi.get(`/airports/${codeType}/${code}`);
+    const res = await airportApi.get(`airports/${codeType}/${code}`);
     return res.data;
   } catch (error) {
     console.error("Error fetching airport data:", error);
@@ -72,7 +72,7 @@ export const getRunwayInfo = async (
 ) => {
   try {
     const response = await airportApi.get(
-      `/airports/${codeType}/${code}/runways`,
+      `airports/${codeType}/${code}/runways`,
     );
     return response?.data;
   } catch (error) {
@@ -87,7 +87,7 @@ export const getFlightofAerodome = async (
 ) => {
   try {
     const response = await airportApi.get(
-      `/flights/airports/${codeType}/${code}`,
+      `flights/airports/${codeType}/${code}`,
     );
     return response?.data;
   } catch (error) {
@@ -103,7 +103,7 @@ export const getNearAirport = async (
 ) => {
   try {
     const response = await airportApi.get(
-      `/airports/${codeType}/${codeFrom}/distance-time/${codeTo}`,
+      `airports/${codeType}/${codeFrom}/distance-time/${codeTo}`,
     );
     return response?.data;
   } catch (error) {
@@ -114,7 +114,7 @@ export const getNearAirport = async (
 
 export const getFlightsOfAirport = async (  codeType : "iata" | "icao" | "local" = "icao", code : string) => {
   try {
-    const data = await airportApi.get(`/flights/airports/${codeType}/${code}`)
+    const data = await airportApi.get(`flights/airports/${codeType}/${code}`)
     if(!data?.data) throw new Error("Havaalanı bulunamadı")
     return data?.data
   } catch (error) {
