@@ -67,7 +67,7 @@ export const useFlight = <TData = OpenSkyResponse>(
     queryKey: ["getFlights"],
     queryFn: async () => {
       try {
-        const response = await api.get<OpenSkyResponse>("/states/all");
+        const response = await api.get<OpenSkyResponse>("states/all");
         if (response.status !== 200) {
           throw new Error("Error fetching flights");
         }
