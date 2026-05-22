@@ -23,6 +23,21 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/auth-proxy/, ""),
       },
+      "/airport-proxy": {
+        target: "https://aerodatabox.p.rapidapi.com",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/airport-proxy/, ""),
+      },
+      "/weather-proxy": {
+        target: "https://api.openweathermap.org/data/2.5",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/weather-proxy/, ""),
+      },
+      "/checkwx-proxy": {
+        target: "https://api.checkwx.com",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/checkwx-proxy/, ""),
+      },
     },
   },
 });

@@ -1,0 +1,28 @@
+{
+  "rewrites": [
+    {
+      "source": "/api-proxy/:path*",
+      "destination": "https://opensky-network.org/api/:path*"
+    },
+    {
+      "source": "/auth-proxy/:path*",
+      "destination": "https://auth.opensky-network.org/:path*"
+    },
+    {
+      "source": "/airport-proxy/:path*",
+      "destination": "https://aerodatabox.p.rapidapi.com/:path*"
+    },
+    {
+      "source": "/weather-proxy/:path*",
+      "destination": "https://api.openweathermap.org/data/2.5/:path*"
+    },
+    {
+      "source": "/checkwx-proxy/:path*",
+      "destination": "https://api.checkwx.com/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
