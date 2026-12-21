@@ -26,11 +26,11 @@ const chartConfig = {
   },
   air: {
     label: "Havada",
-    color: "#93c5fd", // Pastel Blue
+    color: "#1d5c96", // havada
   },
   ground: {
     label: "Yerde",
-    color: "#b9fbc0", // Pastel Green
+    color: "#c8951a", // yerde
   },
 } satisfies ChartConfig;
 
@@ -40,9 +40,9 @@ export default function Charts() {
   if (isLoading) {
     return (
         <div className="p-8 flex items-center justify-center min-h-100">
-            <div className="flex flex-col items-center gap-4 text-muted-foreground/60 animate-pulse">
+            <div className="flex flex-col items-center gap-4 text-muted-foreground animate-pulse">
                 <Plane className="w-12 h-12 rotate-45 opacity-20" />
-                <p className="font-semibold text-sm tracking-wide">TABLO ANALİZ EDİLİYOR...</p>
+                <p className="font-semibold text-sm tracking-wide">Grafikler hazırlanıyor…</p>
             </div>
         </div>
     )
@@ -50,33 +50,33 @@ export default function Charts() {
 
   if (isError) {
     return (
-        <div className="p-8 text-center bg-red-50/50 text-red-500 rounded-3xl border border-red-100/50 flex flex-col items-center gap-3 m-8">
-          <CardTitle className="font-semibold">Sistem Bağlantısı Kesildi</CardTitle>
-          <p className="text-xs opacity-70 italic">{error?.message}</p>
+        <div className="p-8 text-center bg-red-50/50 text-red-500 rounded-sm border border-red-100/50 flex flex-col items-center gap-3 m-8">
+          <CardTitle className="font-semibold">OpenSky verisi alınamadı</CardTitle>
+          <p className="text-xs opacity-70">{error?.message}</p>
         </div>
     )
   }
 
   const states = data?.states || [];
-  const onTheGround = states.filter((item: any) => item[8] === true).length;
+  const onTheGround = states.filter((item) => item[8]).length;
   const onTheAir = states.length - onTheGround;
 
   const chartData = [
-    { browser: "Havada", visitors: onTheAir, fill: "#93c5fd" },
-    { browser: "Yerde", visitors: onTheGround, fill: "#b9fbc0" },
+    { browser: "Havada", visitors: onTheAir, fill: "#1d5c96" },
+    { browser: "Yerde", visitors: onTheGround, fill: "#c8951a" },
   ];
  
   return (
     <div className="p-4 sm:p-8 space-y-8 max-w-400 mx-auto">
       <div className="space-y-1">
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground/90 uppercase">Radar İstatistikleri</h1>
-        <p className="text-muted-foreground/70 text-sm italic font-light">Küresel uçuş trafiği ve bölgesel yoğunluk analizi raporu.</p>
+        <h1 className="text-3xl font-semibold tracking-tight text-foreground">Radar İstatistikleri</h1>
+        <p className="text-muted-foreground text-sm font-light">Küresel uçuş trafiği ve bölgesel yoğunluk analizi raporu.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <Card className="flex flex-col shadow-sm border-none bg-card/40 backdrop-blur-md overflow-hidden">
-          <CardHeader className="items-center pb-0 border-b border-slate-100/50 bg-slate-50/30 mb-6">
-            <CardTitle className="text-xl font-semibold tracking-tight text-foreground/80">Uçuş Konumu Oranı</CardTitle>
+        <Card className="flex flex-col border-none bg-card overflow-hidden">
+          <CardHeader className="items-center pb-0 border-b border-border bg-muted mb-6">
+            <CardTitle className="text-xl font-semibold tracking-tight text-foreground">Uçuş Konumu Oranı</CardTitle>
             <CardDescription className="pb-4 text-xs">Anlık toplam {states.length.toLocaleString()} uçuşun dağılımı</CardDescription>
           </CardHeader>
           <CardContent className="flex-1 pb-0">
@@ -87,7 +87,7 @@ export default function Charts() {
               <PieChart>
                 <ChartTooltip
                   cursor={false}
-                  content={<ChartTooltipContent hideLabel className="rounded-xl border-none shadow-xl bg-white/90" />}
+                  content={<ChartTooltipContent hideLabel className="rounded-sm border-none bg-white/90" />}
                 />
                 <Pie
                   data={chartData}
@@ -105,18 +105,18 @@ export default function Charts() {
               </PieChart>
             </ChartContainer>
           </CardContent>
-          <CardFooter className="flex-col gap-4 text-sm bg-slate-50/30 pb-6 pt-4 border-t border-slate-100/50">
+          <CardFooter className="flex-col gap-4 text-sm bg-muted pb-6 pt-4 border-t border-border">
             <div className="flex justify-center gap-8 w-full">
                 <div className="flex items-center gap-2">
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#93c5fd]" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#1d5c96]" />
                     <span className="font-medium text-muted-foreground">Havada: {onTheAir.toLocaleString()}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                    <div className="w-2.5 h-2.5 rounded-full bg-[#b9fbc0]" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-[#c8951a]" />
                     <span className="font-medium text-muted-foreground">Yerde: {onTheGround.toLocaleString()}</span>
                 </div>
             </div>
-            <div className="text-[12px] text-muted-foreground/60 text-center italic font-light">
+            <div className="text-[12px] text-muted-foreground text-center font-light">
               Küresel radar sistemlerinden gelen anlık konum verilerine dayalı analiz.
             </div>
           </CardFooter>

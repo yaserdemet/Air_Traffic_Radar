@@ -15,7 +15,7 @@ export function FlightMap({ mapCenter, cities }: FlightMapProps) {
   if (cities.length !== 2) return null;
 
   return (
-    <div className="rounded-lg overflow-hidden border border-zinc-700 h-96 bg-zinc-900">
+    <div className="rounded-lg overflow-hidden border border-border h-96 bg-muted">
       <Map center={mapCenter} zoom={6}>
         <MapTileLayer
           url={mapUrlForBlackEditon.url}
@@ -37,17 +37,17 @@ export function FlightMap({ mapCenter, cities }: FlightMapProps) {
                       <span className="font-bold text-sm border-b pb-1">
                         {city.airportData.name || city.name} ({city.airportData.icao})
                       </span>
-                      <span className="text-gray-600 text-xs mt-1">
+                      <span className="text-muted-foreground text-xs mt-1">
                         {[city.airportData.municipalityName, city.airportData.countryCode].filter(Boolean).join(", ")}
                       </span>
                       <div className="flex gap-2 mt-2">
                         {city.airportData.iata && (
-                          <span className="text-[10px] font-medium bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
+                          <span className="text-xs font-medium bg-accent text-primary px-2 py-0.5 rounded">
                             IATA: {city.airportData.iata}
                           </span>
                         )}
                         {city.airportData.timeZone && (
-                          <span className="text-[10px] font-medium bg-gray-100 text-gray-800 px-2 py-0.5 rounded">
+                          <span className="text-xs font-medium bg-muted text-muted-foreground px-2 py-0.5 rounded">
                             Saat: {city.airportData.timeZone.split('/').pop()}
                           </span>
                         )}

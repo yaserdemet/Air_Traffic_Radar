@@ -40,6 +40,11 @@ export const EMERGENCY_SQUAWKS: Record<string, EmergencySquawkInfo> = {
   "0030": { label: "SAR - Arama Kurtarma",  severity: "high" },
 };
 
+const DISTRESS = ["7500", "7600", "7700"];
+export const isDistress = (squawk: string | null) => !!squawk && DISTRESS.includes(squawk);
+
+const RANK: Record<Severity, number> = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
+
 export const useEmergencyFlights = () => {
   return useFlight({
     select: (data: OpenSkyResponse) =>
@@ -56,6 +61,8 @@ export const useEmergencyFlights = () => {
           onGround: s[8],
           squawk: s[14],
           emergencyLabel: EMERGENCY_SQUAWKS[s[14]!],
-        })) || [],
+        }))
+        // Gerçek acil durumlar VFR/bilgi kodlarının altında kaybolmasın.
+        .sort((a, b) => RANK[a.emergencyLabel.severity] - RANK[b.emergencyLabel.severity]) || [],
   });
 };
