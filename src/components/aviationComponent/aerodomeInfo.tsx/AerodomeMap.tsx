@@ -10,12 +10,12 @@ import { mapUrlForBlackEditon } from "@/api/mapUrl";
 import { useQuery } from "@tanstack/react-query";
 import { getRunwayInfo } from "@/api/api";
 const AerodomeMap = ({ lat, lon, code }: { lat: number; lon: number, code: string }) => {
-  const TORONTO_COORDINATES = [lat, lon] satisfies LatLngExpression;
+  const position = [lat, lon] satisfies LatLngExpression;
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["runway"],
+    queryKey: ["runway", code],
     queryFn: () => getRunwayInfo("icao", code),
-    enabled: !!lat && !!lon, 
+    enabled: !!code,
   });
 
   const [runway1, runway2] = data || [];
@@ -25,7 +25,7 @@ const AerodomeMap = ({ lat, lon, code }: { lat: number; lon: number, code: strin
   }
   return (
     <>
-      <Map center={TORONTO_COORDINATES}>
+      <Map center={position}>
         <MapTileLayer
           url={mapUrlForBlackEditon.url}
           attribution={mapUrlForBlackEditon.attribution}
@@ -33,7 +33,7 @@ const AerodomeMap = ({ lat, lon, code }: { lat: number; lon: number, code: strin
         <MapFullscreenControl />
         <MapCircle
           className="fill-yellow-600 stroke-yellow-600 stroke-1"
-          center={TORONTO_COORDINATES}
+          center={position}
           radius={200}
         >
           <MapPopup className="w-56 p-4">

@@ -1,29 +1,14 @@
 import MapFrequency from "@/components/frequencyAirport/MapFrequency";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-
+import { PageHeader } from "@/components/PageHeader";
 
 export default function FrequenciesPage() {
-
   return (
-    <div className="w-full max-w-6xl mx-auto p-6">
-      <Card>
-        <CardHeader>
-          <CardTitle>Hava Trafik Kontrol Frekansları</CardTitle>
-          <CardDescription>
-            Türkiye'deki havaalanları ve ATC frekanslarını görüntüleyin
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-    
-         <MapFrequency />
-        </CardContent>
-      </Card>
+    <div className="mx-auto w-full max-w-6xl space-y-4 p-2 sm:p-4">
+      <PageHeader
+        title="Kule frekansları"
+        description="Havaalanını arayın, kule ve yaklaşma frekanslarını görün."
+      />
+      <MapFrequency />
     </div>
   );
 }

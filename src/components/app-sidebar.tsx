@@ -1,175 +1,81 @@
-"use client";
-
 import * as React from "react";
 import {
-  AudioWaveform,
-  BookOpen,
-  Bot,
-  Command,
-  Frame,
+  ChartPie,
+  ClipboardList,
+  LayoutList,
   Map,
-  PieChart,
-  Settings2,
-  SquareTerminal,
+  PlaneTakeoff,
+  Radio,
+  Route,
+  Siren,
   TowerControl,
 } from "lucide-react";
-
-import { NavMain } from "@/components/nav-main";
-import { NavProjects } from "@/components/nav-projects";
-import { NavUser } from "@/components/nav-user";
-import { TeamSwitcher } from "@/components/team-switcher";
+import { Link, useLocation } from "react-router-dom";
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupLabel,
   SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
   SidebarRail,
+  useSidebar,
 } from "@/components/ui/sidebar";
+import { NAV } from "@/routes/nav";
 
-// This is sample data.
-const data = {
-  user: {
-    name: "Yaser Demet",
-    email: "ddemety@hotmail.com",
-    avatar: "/avatars/shadcn.jpg",
-  },
-  teams: [
-    {
-      name: "ATC SCAN",
-      logo: TowerControl,
-      plan: "Learning",
-      color: "#3e9392",
-    },
-    {
-      name: "Acme Corp.",
-      logo: AudioWaveform,
-      plan: "Startup",
-    },
-    {
-      name: "Evil Corp.",
-      logo: Command,
-      plan: "Free",
-    },
-  ],
-  navMain: [
-    {
-      title: "Radar Kontrol",
-      url: "/dashboard",
-      icon: SquareTerminal,
-      isActive: true,
-      items: [
-        {
-          title: "Canlı Trafik",
-          url: "/live-traffic",
-        },
-        {
-          title: "Acil Durum (Squawk)",
-          url: "/emergency",
-        },
-        {
-          title: "Radar İstatistikleri",
-          url: "/statistics",
-        },
-        {
-          title: "Uçuş Haritası",
-          url: "/flight-map",
-        },
-        {
-          title: "Havaalanları",
-          url: "/airports",
-        },
-      ],
-    },
-    {
-      title: "Uçuş Formları",
-      url: "#",
-      icon: Bot,
-      items: [
-        {
-          title: "Form 91",
-          url: "/form-91",
-        },
-        {
-          title: "Form 92",
-          url: "/form-92",
-        },
-        {
-          title: "Form 93",
-          url: "/form-93",
-        },
-      ],
-    },
-    {
-      title: "Documentation",
-      url: "#",
-      icon: BookOpen,
-      items: [
-        {
-          title: "Frekanslar",
-          url: "/frequencies",
-        },
-        {
-          title: "Search Airport",
-          url: "/search-airport",
-        },
-      ],
-    },
-    {
-      title: "Settings",
-      url: "#",
-      icon: Settings2,
-      items: [
-        {
-          title: "General",
-          url: "#",
-        },
-        {
-          title: "Team",
-          url: "#",
-        },
-        {
-          title: "Billing",
-          url: "#",
-        },
-        {
-          title: "Limits",
-          url: "#",
-        },
-      ],
-    },
-  ],
-  projects: [
-    {
-      name: "Design Engineering",
-      url: "#",
-      icon: Frame,
-    },
-    {
-      name: "Sales & Marketing",
-      url: "#",
-      icon: PieChart,
-    },
-    {
-      name: "Travel",
-      url: "#",
-      icon: Map,
-    },
-  ],
+const ICONS: Record<string, React.ElementType> = {
+  "/": Siren,
+  "/live-traffic": LayoutList,
+  "/flight-map": Map,
+  "/statistics": ChartPie,
+  "/emergency": ClipboardList,
+  "/airports": PlaneTakeoff,
+  "/search-airport": Route,
+  "/frequencies": Radio,
 };
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
+  const { pathname } = useLocation();
+  const { setOpenMobile } = useSidebar();
+
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
-        <TeamSwitcher teams={data.teams} />
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton size="lg" asChild>
+              <Link to="/">
+                <TowerControl className="size-8! text-sidebar-primary" />
+                <span className="font-display text-xl font-bold">ATC Scan</span>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
-        <NavProjects projects={data.projects} />
+        {NAV.map((group) => (
+          <SidebarGroup key={group.title}>
+            <SidebarGroupLabel>{group.title}</SidebarGroupLabel>
+            <SidebarMenu>
+              {group.items.map((item) => {
+                const Icon = ICONS[item.url];
+                return (
+                  <SidebarMenuItem key={item.url}>
+                    <SidebarMenuButton asChild isActive={pathname === item.url} tooltip={item.title}>
+                      <Link to={item.url} onClick={() => setOpenMobile(false)}>
+                        <Icon />
+                        <span>{item.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroup>
+        ))}
       </SidebarContent>
-      <SidebarFooter>
-        <NavUser user={data.user} />
-      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   );

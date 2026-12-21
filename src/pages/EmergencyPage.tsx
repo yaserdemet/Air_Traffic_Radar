@@ -1,11 +1,9 @@
 import Emergency from "@/components/aviationComponent/Emergency";
-import { useEmergencyFlights } from "@/hooks/useEmergency";
 
-export default function StarredPage() {
-   useEmergencyFlights();
+export default function EmergencyPage() {
   return (
-    <div className="p-8">
+    <div className="p-2 sm:p-4">
       <Emergency />
     </div>
-  )
+  );
 }

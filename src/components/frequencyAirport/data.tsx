@@ -14,12 +14,6 @@ export  const data : IFrequency[] = [
     coordinate: [40.6413, -73.7781], 
   },
   {
-    name: "RJTT Tokyo Control",
-    city: "Tokyo",
-    url: `${baseFrequency}=kbos1_twr&icao=kbos`,
-    coordinate: [35.5494, 139.7798], 
-  },
-  {
     name: "KBOS Tower",
     city: "Boston",
     url: `${baseFrequency}=kbos1_twr&icao=kbos`,

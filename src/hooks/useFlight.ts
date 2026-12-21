@@ -46,40 +46,19 @@ export interface OpenSkyResponse {
   states: OpenSkyState[] | null;
 }
 
-export const useFlight = <TData = OpenSkyResponse>(
-  arg1?: number | (Partial<UseQueryOptions<OpenSkyResponse, Error, TData>> & { refetchInterval?: number }),
-  arg2?: Partial<UseQueryOptions<OpenSkyResponse, Error, TData>>
-) => {
-  let refetchInterval = 30000;
-  let options: Partial<UseQueryOptions<OpenSkyResponse, Error, TData>> = {};
+type FlightOptions<TData> = Pick<
+  UseQueryOptions<OpenSkyResponse, Error, TData>,
+  "select" | "enabled"
+>;
 
-  if (typeof arg1 === "number") {
-    refetchInterval = arg1;
-    options = arg2 || {};
-  } else if (typeof arg1 === "object" && arg1 !== null) {
-    options = arg1;
-    if (typeof (arg1 as any).refetchInterval === "number") {
-      refetchInterval = (arg1 as any).refetchInterval;
-    }
-  }
+// OpenSky'nin günlük kotası var; tüm sayfalar aynı önbelleği 30 sn paylaşır.
+const REFRESH_MS = 30000;
 
-  return useQuery({
+export const useFlight = <TData = OpenSkyResponse>(options: FlightOptions<TData> = {}) =>
+  useQuery({
     queryKey: ["getFlights"],
-    queryFn: async () => {
-      try {
-        const response = await api.get<OpenSkyResponse>("states/all");
-        if (response.status !== 200) {
-          throw new Error("Error fetching flights");
-        }
-        return response.data;
-      } catch (error) {
-        console.error("Error fetching flights:", error);
-        throw error;
-      }
-    },
-    refetchInterval: refetchInterval,
-    staleTime: refetchInterval,
-    ...options
+    queryFn: async () => (await api.get<OpenSkyResponse>("states/all")).data,
+    refetchInterval: REFRESH_MS,
+    staleTime: REFRESH_MS,
+    ...options,
   });
-};
-

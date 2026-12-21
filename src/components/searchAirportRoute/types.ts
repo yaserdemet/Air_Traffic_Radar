@@ -34,5 +34,5 @@ export interface FormInputs {
 export interface CityMarker {
   name: string;
   coordinates: LatLngExpression;
-  airportData?: any;
+  airportData?: AirportData;
 }

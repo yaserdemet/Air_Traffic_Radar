@@ -1,63 +1,67 @@
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import type { UseFormRegister, FieldErrors } from "react-hook-form";
+import { Controller, type Control, type FieldErrors } from "react-hook-form";
+import { AirportCombobox } from "./AirportCombobox";
 import type { FormInputs } from "./types";
+
+// Elle girişte yarım kod kotadan istek harcamasın.
+const ICAO = { value: /^[A-Z]{4}$/, message: "4 harfli ICAO kodu girin" };
 
 interface SearchFormProps {
   isLoading: boolean;
-  register: UseFormRegister<FormInputs>;
+  control: Control<FormInputs>;
   errors: FieldErrors<FormInputs>;
   onSubmit: (e?: React.BaseSyntheticEvent) => Promise<void>;
 }
 
-export function SearchForm({ isLoading, register, errors, onSubmit }: SearchFormProps) {
+export function SearchForm({ isLoading, control, errors, onSubmit }: SearchFormProps) {
   return (
     <div className="space-y-4">
-      <form onSubmit={onSubmit} className="flex gap-2">
-        <div className="flex-1">
-          <Input
-            {...register("from", {
-              maxLength: { value: 4, message: "Max 4 karakter" },
-              minLength: { value: 4, message: "Tam 4 karakter gerekli" },
-              required: "Kalkış havaalanı gerekli",
-              pattern: {
-                value: /^[A-Z0-9]*$/,
-                message: "Sadece büyük harfler ve rakamlar",
-              },
-            })}
-            placeholder="Kalkış ICAO (örn: LTAC)"
-            disabled={isLoading}
-            maxLength={4}
+      <form onSubmit={onSubmit} className="flex flex-col gap-2 sm:flex-row">
+        <div className="min-w-0 flex-1">
+          <Controller
+            name="from"
+            control={control}
+            rules={{ required: "Kalkış havaalanı gerekli", pattern: ICAO, deps: ["to"] }}
+            render={({ field }) => (
+              <AirportCombobox
+                label="Kalkış"
+                ref={field.ref}
+                value={field.value}
+                onChange={field.onChange}
+                disabled={isLoading}
+              />
+            )}
           />
         </div>
-        <div className="flex-1">
-          <Input
-            {...register("to", {
-              maxLength: { value: 4, message: "Max 4 karakter" },
-              minLength: { value: 4, message: "Tam 4 karakter gerekli" },
+        <div className="min-w-0 flex-1">
+          <Controller
+            name="to"
+            control={control}
+            rules={{
               required: "Varış havaalanı gerekli",
-              pattern: {
-                value: /^[A-Z0-9]*$/,
-                message: "Sadece büyük harfler ve rakamlar",
-              },
-            })}
-            placeholder="Varış ICAO (örn: LTAJ)"
-            disabled={isLoading}
-            maxLength={4}
+              pattern: ICAO,
+              validate: (to, values) => to !== values.from || "Kalkış ve varış farklı olmalı",
+            }}
+            render={({ field }) => (
+              <AirportCombobox
+                label="Varış"
+                ref={field.ref}
+                value={field.value}
+                onChange={field.onChange}
+                disabled={isLoading}
+              />
+            )}
           />
         </div>
-        <Button
-          type="submit"
-          disabled={isLoading || Object.keys(errors).length > 0}
-        >
-          {isLoading ? "Aranıyor..." : "ARA"}
+        <Button type="submit" disabled={isLoading}>
+          {isLoading ? "Aranıyor…" : "Ara"}
         </Button>
       </form>
 
       {Object.keys(errors).length > 0 && (
         <div className="text-red-500 text-sm space-y-1 bg-red-50 p-3 rounded">
-          {errors.from && <p>• {errors.from.message}</p>}
-          {errors.to && <p>• {errors.to.message}</p>}
+          {errors.from && <p>{errors.from.message}</p>}
+          {errors.to && <p>{errors.to.message}</p>}
         </div>
       )}
     </div>

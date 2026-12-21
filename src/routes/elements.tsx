@@ -1,18 +1,17 @@
 import LoadingPage from "@/pages/LoadingPage";
-import { Suspense, lazy, type ElementType } from "react";
+import { Suspense, lazy, type ComponentType } from "react";
 
 // ----------------------------------------------------------------------
 
-const Loadable = (Component: ElementType) => (props: any) => (
+const Loadable = (Component: ComponentType) => () => (
   <Suspense fallback={<LoadingPage />}>
-    <Component {...props} />
+    <Component />
   </Suspense>
 );
 
 // ----------------------------------------------------------------------
 
 export const Page = Loadable(lazy(() => import("../pages/Home")));
-export const DashboardPage = Loadable(lazy(() => import("../pages/Dashboard")));
 export const LiveTrafficPage = Loadable(
   lazy(() => import("../pages/LiveTraffic")),
 );
@@ -21,9 +20,6 @@ export const EmergencyPage = Loadable(
 );
 export const StatisticsPage = Loadable(lazy(() => import("../pages/Charts")));
 export const FlightMapPage = Loadable(lazy(() => import("../pages/FlightMap")));
-export const Form91Page = Loadable(lazy(() => import("../pages/Form91")));
-export const Form92Page = Loadable(lazy(() => import("../pages/Form92")));
-export const Form93Page = Loadable(lazy(() => import("../pages/Form93")));
 export const AirportsPage = Loadable(
   lazy(() => import("../pages/AirportsPage")),
 );

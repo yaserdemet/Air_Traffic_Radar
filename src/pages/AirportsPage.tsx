@@ -8,7 +8,6 @@ import {
   Loader2,
   AlertCircle,
 } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -17,23 +16,17 @@ import {
   CardContent,
   CardDescription,
 } from "@/components/ui/card";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { PageHeader } from "@/components/PageHeader";
+import { AirportCombobox } from "@/components/searchAirportRoute/AirportCombobox";
 import { getAirportByCode, getFlightofAerodome } from "@/api/api";
 import { Badge } from "@/components/ui/badge";
 import AerodomeMap from "@/components/aviationComponent/aerodomeInfo.tsx/AerodomeMap";
 import FlightsOfAerodome from "@/components/aviationComponent/aerodomeInfo.tsx/FlightsOfAerodome";
 
 export default function AirportsPage() {
-  const [codeType, setCodeType] = useState<"iata" | "icao">("icao");
   const [code, setCode] = useState("LTAC");
   const [searchTriggerCode, setSearchTriggerCode] = useState({
-    type: codeType,
+    type: "icao" as const,
     val: code,
   });
 
@@ -47,63 +40,36 @@ export default function AirportsPage() {
     queryFn: () =>
       getFlightofAerodome(searchTriggerCode.type, searchTriggerCode.val),
   });
-  console.log(flights)
+  // Elle girişte yarım kod kotadan istek harcamasın.
+  const isValidCode = /^[A-Z]{4}$/.test(code);
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!code) return;
-    setSearchTriggerCode({ type: codeType, val: code });
+    if (!isValidCode) return;
+    setSearchTriggerCode({ type: "icao", val: code });
   };
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Havaalanı Arama</h1>
-        <p className="text-muted-foreground">
-          ICAO, IATA veya Yerel kod kullanarak dünya çapındaki havaalanı
-          detaylarını görüntüleyin.
-        </p>
-      </div>
+    <div className="mx-auto w-full max-w-6xl space-y-6 p-2 sm:p-4">
+      <PageHeader
+        title="Havaalanı bilgisi"
+        description="Şehir, ad ya da kodla arayın; konum, pist ve sefer bilgileri."
+      />
 
-      <Card className="border-blue-100 shadow-sm">
+      <Card className="border-border">
         <CardContent className="p-6">
           <form
             onSubmit={handleSearch}
             className="flex flex-col md:flex-row gap-4 items-end"
           >
-            <div className="space-y-2 flex-grow">
-              <label className="text-sm font-medium">Kod Tipi</label>
-              <Select
-                value={codeType}
-                onValueChange={(v: any) => setCodeType(v)}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Kod Tipi" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="icao">ICAO (örn: LTAC)</SelectItem>
-                  <SelectItem value="iata">IATA (örn: ESB)</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="space-y-2 flex-grow-[2]">
-              <label className="text-sm font-medium">Havaalanı Kodu</label>
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  maxLength={codeType === "icao" ? 4 : 3}
-                  value={code}
-                  onChange={(e) => setCode(e.target.value.toUpperCase())}
-                  placeholder="Havaalanı kodu girin..."
-                  className="pl-9 uppercase"
-                />
-              </div>
+            <div className="min-w-0 w-full space-y-2 flex-1">
+              <span className="text-sm font-medium">Havaalanı</span>
+              <AirportCombobox value={code} onChange={setCode} />
             </div>
 
             <Button
               type="submit"
               className="w-full md:w-auto"
-              disabled={isLoading}
+              disabled={isLoading || !isValidCode}
             >
               {isLoading ? (
                 <Loader2 className="h-4 w-4 mr-2 animate-spin" />
@@ -123,8 +89,7 @@ export default function AirportsPage() {
             <div>
               <h3 className="font-semibold text-red-900">Hata Oluştu</h3>
               <p className="text-sm text-red-700">
-                API sınırına ulaştınız veya havaalanı bulunamadı. Hata:{" "}
-                {(error as Error).message}
+                Kodu kontrol edin veya biraz sonra yeniden deneyin. ({(error as Error).message})
               </p>
             </div>
           </CardContent>
@@ -133,7 +98,7 @@ export default function AirportsPage() {
 
       {data && !isLoading && !isError && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-          <Card className="shadow-sm border-border">
+          <Card className="border-border">
             <CardHeader className="border-b pb-4">
               <div className="flex flex-col gap-2">
                 <CardTitle className="text-2xl flex items-center gap-2">
@@ -151,7 +116,7 @@ export default function AirportsPage() {
                     {data.icao && (
                       <Badge
                         variant="outline"
-                        className="text-blue-700 border-blue-200"
+                        className="text-primary border-border"
                       >
                         ICAO: {data.icao}
                       </Badge>
@@ -159,7 +124,7 @@ export default function AirportsPage() {
                     {data.iata && (
                       <Badge
                         variant="outline"
-                        className="text-emerald-700 border-emerald-200"
+                        className="text-emerald-700 border-border"
                       >
                         IATA: {data.iata}
                       </Badge>
@@ -170,27 +135,27 @@ export default function AirportsPage() {
             </CardHeader>
             <CardContent className="p-6 flex flex-col gap-6">
               <div className="space-y-4">
-                <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
+                <h3 className="text-sm font-semibold text-muted-foreground tracking-wider flex items-center gap-2">
                   <Globe className="w-4 h-4" /> Konum Bilgileri
                 </h3>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="rounded-lg p-3 border border-border">
                     <p className="text-xs text-muted-foreground mb-1">Enlem (Lat)</p>
                     <p className="font-medium text-foreground">
-                      {data?.location?.lat?.toFixed(4) || "N/A"}
+                      {data.location?.lat?.toFixed(4) ?? "Veri yok"}
                     </p>
                   </div>
                   <div className="rounded-lg p-3 border border-border">
                     <p className="text-xs text-muted-foreground mb-1">Boylam (Lon)</p>
                     <p className="font-medium text-foreground">
-                      {data?.location?.lon?.toFixed(4) || "N/A"}
+                      {data.location?.lon?.toFixed(4) ?? "Veri yok"}
                     </p>
                   </div>
                 </div>
               </div>
 
               <div className="space-y-4">
-                <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
+                <h3 className="text-sm font-semibold text-muted-foreground tracking-wider flex items-center gap-2">
                   <Hash className="w-4 h-4" /> Detaylar
                 </h3>
                 <div className="space-y-3">
@@ -199,7 +164,7 @@ export default function AirportsPage() {
                       Rakım (Elevation)
                     </span>
                     <span className="font-medium">
-                      {data.elevation?.meter
+                      {data.elevation?.meter != null
                         ? `${data.elevation.meter} m`
                         : "N/A"}
                     </span>
@@ -214,10 +179,11 @@ export default function AirportsPage() {
                   <div className="flex justify-between items-center py-2 border-b border-border">
                     <span className="text-sm text-muted-foreground">Web Sitesi</span>
                     <span className="font-medium text-right text-sm">
-                      {data.urls?.webSite ? (
+                      {/^https?:\/\//i.test(data.urls?.webSite ?? "") ? (
                         <a
                           href={data.urls.webSite}
                           target="_blank"
+                          rel="noopener noreferrer"
                           className="text-primary underline"
                         >
                           Siteye Git
@@ -235,7 +201,8 @@ export default function AirportsPage() {
           {data?.location?.lat !== undefined &&
             data?.location?.lon !== undefined && (
               <AerodomeMap 
-              code={code}
+              key={data.icao}
+              code={data.icao}
               lat={data.location.lat} 
               lon={data.location.lon} />
             )}

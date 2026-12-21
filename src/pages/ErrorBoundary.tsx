@@ -1,5 +1,5 @@
 import { Component, type ReactNode, type ErrorInfo } from "react";
-import ErrorPage from "./ErrorPage";
+import { ErrorView } from "./ErrorView";
 
 interface Props {
   children: ReactNode;
@@ -27,7 +27,7 @@ export default class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <ErrorPage 
+        <ErrorView 
           error={this.state.error} 
           reset={() => this.setState({ hasError: false, error: null })} 
         />
@@ -36,4 +36,4 @@ export default class ErrorBoundary extends Component<Props, State> {
     return this.props.children;
   }
 }
-
+

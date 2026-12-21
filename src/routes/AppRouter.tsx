@@ -1,16 +1,12 @@
-import { Outlet, createBrowserRouter } from "react-router-dom";
+import { Navigate, Outlet, createBrowserRouter } from "react-router-dom";
 import Layout from "../components/layout";
 import ErrorPage from "../pages/ErrorPage";
 import {
   Page,
-  DashboardPage,
   LiveTrafficPage,
   EmergencyPage,
   StatisticsPage,
   FlightMapPage,
-  Form91Page,
-  Form92Page,
-  Form93Page,
   AirportsPage,
   SearchAirportPage,
   FrequenciesPage,
@@ -20,7 +16,7 @@ export const router = createBrowserRouter([
   {
     path: "/",
     element: (
-      <Layout pageTitle="Radar Merkezi">
+      <Layout>
         <Outlet />
       </Layout>
     ),
@@ -32,7 +28,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "dashboard",
-        element: <DashboardPage />,
+        element: <Navigate to="/" replace />,
       },
       {
         path: "live-traffic",
@@ -51,18 +47,6 @@ export const router = createBrowserRouter([
         element: <FlightMapPage />,
       },
       {
-        path: "form-91",
-        element: <Form91Page />,
-      },
-      {
-        path: "form-92",
-        element: <Form92Page />,
-      },
-      {
-        path: "form-93",
-        element: <Form93Page />,
-      },
-      {
         path: "airports",
         element: <AirportsPage />,
       },
@@ -73,6 +57,10 @@ export const router = createBrowserRouter([
       {
         path: "frequencies",
         element: <FrequenciesPage />,
+      },
+      {
+        path: "*",
+        element: <Navigate to="/" replace />,
       },
     ],
   },
