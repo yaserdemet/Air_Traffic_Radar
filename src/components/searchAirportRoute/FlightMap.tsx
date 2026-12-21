@@ -1,5 +1,5 @@
 import React from "react";
-import { Map, MapTileLayer, MapMarker, MapTooltip, MapPopup, MapCircle } from "@/components/ui/map";
+import { Map, MapTileLayer, MapMarker, MapTooltip, MapPopup, MapCircle, MapFullscreenControl } from "@/components/ui/map";
 import { MapPinIcon } from "lucide-react";
 import { Polyline } from "react-leaflet";
 import type { LatLngExpression } from "leaflet";
@@ -21,6 +21,7 @@ export function FlightMap({ mapCenter, cities }: FlightMapProps) {
           url={mapUrlForBlackEditon.url}
           attribution={mapUrlForBlackEditon.attribution}
         />
+        <MapFullscreenControl />
         {cities.map((city, idx) => (
           <React.Fragment key={`${city.name}-${idx}`}>
             <MapMarker
