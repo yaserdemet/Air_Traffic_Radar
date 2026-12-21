@@ -840,10 +840,8 @@ function MapFullscreenControl({
                 size="icon-sm"
                 variant="secondary"
                 onClick={() => map.toggleFullscreen()}
-                aria-label={
-                    isFullscreen ? "Exit fullscreen" : "Enter fullscreen"
-                }
-                title={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+                aria-label={isFullscreen ? "Tam ekrandan çık" : "Tam ekran"}
+                title={isFullscreen ? "Tam ekrandan çık" : "Tam ekran"}
                 className="border"
                 {...props}>
                 {isFullscreen ? <MinimizeIcon /> : <MaximizeIcon />}

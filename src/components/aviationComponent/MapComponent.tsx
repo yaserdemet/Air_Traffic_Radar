@@ -1,4 +1,4 @@
-import { Map, MapPopup, MapZoomControl, MapMarker, MapTileLayer } from "@/components/ui/map";
+import { Map, MapPopup, MapZoomControl, MapMarker, MapTileLayer, MapFullscreenControl } from "@/components/ui/map";
 import { Plane } from "lucide-react";
 import { useFlight } from "@/hooks/useFlight";
 import { isDistress } from "@/hooks/useEmergency";
@@ -63,6 +63,7 @@ const MapComponent = () => {
           noWrap
         />
         <MapZoomControl />
+        <MapFullscreenControl />
         <ViewportTracker onChange={setBounds} />
 
         {visibleFlights.map((flight) => {

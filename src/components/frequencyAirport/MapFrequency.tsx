@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useMap } from "react-leaflet";
-import { Map, MapCircle, MapTileLayer } from "@/components/ui/map";
+import { Map, MapCircle, MapFullscreenControl, MapTileLayer } from "@/components/ui/map";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { FlightStrip } from "@/components/FlightStrip";
@@ -209,6 +209,7 @@ export default function MapFrequency() {
               url={mapUrlForBlackEditon.url}
               attribution={mapUrlForBlackEditon.attribution}
             />
+            <MapFullscreenControl />
             <MapCircle
               className="fill-yellow-600 stroke-yellow-600 stroke-1"
               center={selected.position}

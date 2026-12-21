@@ -8,19 +8,20 @@ import type { LatLngExpression } from "leaflet";
 import { SearchForm, FlightMap, FlightDetails } from "@/components/searchAirportRoute";
 import type { FormInputs, NearAirportResponse, CityMarker } from "@/components/searchAirportRoute/types";
 
+const DEFAULT_ROUTE: FormInputs = { from: "LTAC", to: "LTBJ" };
+
 export default function SearchAirportPage() {
   const {
     control,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormInputs>({ defaultValues: { from: "LTAC", to: "LTBJ" } });
-  const [route, setRoute] = useState<FormInputs | null>(null);
+  } = useForm<FormInputs>({ defaultValues: DEFAULT_ROUTE });
+  const [route, setRoute] = useState<FormInputs>(DEFAULT_ROUTE);
 
   const { data, isLoading, isError, error } = useQuery({
-    queryKey: ["nearAirports", route?.from, route?.to],
+    queryKey: ["nearAirports", route.from, route.to],
     queryFn: async () =>
-      (await getNearAirport("icao", route!.from, route!.to)) as NearAirportResponse,
-    enabled: !!route,
+      (await getNearAirport("icao", route.from, route.to)) as NearAirportResponse,
     staleTime: 1000 * 60 * 5,
     retry: 1,
   });
@@ -100,7 +101,7 @@ export default function SearchAirportPage() {
 
             {hasValidLocations && data && CITIES.length === 2 && (
               <>
-                <FlightMap key={`${route?.from}-${route?.to}`} mapCenter={mapCenter} cities={CITIES} />
+                <FlightMap key={`${route.from}-${route.to}`} mapCenter={mapCenter} cities={CITIES} />
                 <FlightDetails data={data} locationFrom={locationFrom} locationTo={locationTo} />
               </>
             )}
