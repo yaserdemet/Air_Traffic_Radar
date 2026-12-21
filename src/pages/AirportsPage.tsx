@@ -22,6 +22,7 @@ import { getAirportByCode, getFlightofAerodome } from "@/api/api";
 import { Badge } from "@/components/ui/badge";
 import AerodomeMap from "@/components/aviationComponent/aerodomeInfo.tsx/AerodomeMap";
 import FlightsOfAerodome from "@/components/aviationComponent/aerodomeInfo.tsx/FlightsOfAerodome";
+import AirportWeather from "@/components/aviationComponent/aerodomeInfo.tsx/AirportWeather";
 
 export default function AirportsPage() {
   const [code, setCode] = useState("LTAC");
@@ -81,6 +82,9 @@ export default function AirportsPage() {
           </form>
         </CardContent>
       </Card>
+
+      {/* Kaynağı ayrı olduğu için AeroDataBox kotası dolsa da görünür. */}
+      <AirportWeather key={searchTriggerCode.val} icao={searchTriggerCode.val} />
 
       {isError && (
         <Card className="border-red-200 mt-6">

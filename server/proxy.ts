@@ -29,6 +29,12 @@ const SERVICES = {
     query: [],
     cacheSeconds: 120,
   },
+  // NOAA havacılık hava servisi; anahtar istemez.
+  weather: {
+    paths: [/^(metar|taf)\/[A-Z]{4}$/],
+    query: [],
+    cacheSeconds: 300,
+  },
 } satisfies Record<string, { paths: RegExp[]; query: string[]; cacheSeconds: number }>;
 
 type Service = keyof typeof SERVICES;
@@ -72,6 +78,13 @@ async function openSkyToken(env: Env): Promise<string | null> {
 async function buildRequest(service: Service, path: string, query: URLSearchParams, env: Env) {
   const headers: Record<string, string> = { Accept: "application/json" };
   let base: string;
+
+  if (service === "weather") {
+    const [report, icao] = path.split("/");
+    const url = new URL(report, "https://aviationweather.gov/api/data/");
+    url.search = new URLSearchParams({ ids: icao, format: "json" }).toString();
+    return { url, headers };
+  }
 
   if (service === "opensky") {
     base = "https://opensky-network.org/api/";
